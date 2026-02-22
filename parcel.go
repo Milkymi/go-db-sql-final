@@ -95,8 +95,8 @@ func (s ParcelStore) SetAddress(number int, address string) error {
 	// менять адрес можно только если значение статуса registered
 	_, err := s.db.Exec("UPDATE parcel SET address = :address  WHERE number = :number AND status = 'registered'",
 		sql.Named("number", number),
-
 		sql.Named("address", address))
+
 	return err
 }
 
